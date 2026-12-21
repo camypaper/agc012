@@ -1,0 +1,4 @@
+Files made by others, under their own licences (not changed):
+pyodide/pyodide*  Pyodide 314.0.8, Mozilla Public License 2.0 (https://www.mozilla.org/MPL/2.0/), source: https://github.com/pyodide/pyodide/tree/314.0.8
+pyodide/python_stdlib.zip  CPython 3.14.2, PSF License, LICENSE-CPython.txt
+pyodide/numpy-*.whl, pyodide/opencv_python-*.whl  the licences are inside each file (*.dist-info)

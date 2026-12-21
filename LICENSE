@@ -1,0 +1,85 @@
+agc012b 利用許諾
+
+Copyright (c) 2026 camypaper
+
+camypaper（以下「作者」）は、agc012b のプログラムと付属の文書（以下「本ソフトウェア」）の
+利用を、次の条件で許諾します。第 1 部と第 2 部の両方が適用されます。内容が食い違うときは
+第 1 部を優先し、第 2 部で認める権利も第 1 部の範囲に限ります。
+
+(English summary, for reference only; the Japanese text of Part 1 prevails:
+free to use, modify and redistribute, including in monetized streams, videos
+and coaching. Selling it as is or with only trivial changes, including as a
+paid perk, as paid web hosting or on ad-monetized pages, is not allowed. Keep
+this whole file and do not imply that the author provides or endorses your
+copy. Provided as is, without warranty. Breaking these terms ends your
+permission.)
+
+
+======== 第 1 部  利用の条件 ========
+
+1. 利用の許可
+   誰でも、作者に料金を払うことなく、本ソフトウェアを自由に使用、複製、改造
+   および再配布することができます。配信、動画投稿、コーチングなど、収益を
+   得る活動での使用も含みます。
+
+2. 販売の禁止
+   本ソフトウェアをそのまま、または軽微な変更を加えただけで、有償で販売
+   または提供することを禁止します。有料会員の特典として配ることや、ウェブに
+   置いて利用料を取ること、本ソフトウェアを使わせるページや配布するページに
+   広告を載せて収入を得ることも含みます。
+   軽微な変更とは、名称、配色、文言の変更やコメントの追加など、利用者に
+   とって新しい価値がほとんど加わらないものをいいます。
+   独自の機能やサービスを加え、その対価として有償にすることは、禁止しません。
+
+3. 表示の保持
+   本ソフトウェアまたはその改造版を配布するときは、上記の著作権表示と、
+   このファイルの全文を含めてください。これらを削除または改変することを
+   禁止します。改造した人が、自分の著作権表示や変更の内容を別に書き加える
+   ことはできます。
+
+4. 誤認の禁止
+   作者以外の者が本ソフトウェアまたはその改造版を配布または公開するときは、
+   作者が提供または公認しているように見せることを禁止します。
+
+5. 対象外のもの
+   ゲームの画像その他の第三者の著作物は、本許諾の対象外です。それぞれの
+   権利者の定めに従ってください。
+   - ゲームの画面から切り出した見本（scripts/templates/、scripts/digits.npz
+     など）と、ブキなどの画像: ゲームの画面と音の権利は任天堂にあります。
+   - Silkscreen フォント（scripts/fonts/）: SIL Open Font License 1.1
+     （scripts/fonts/Silkscreen-OFL.txt）
+
+6. 違反した場合
+   本許諾に違反した者は、以後、本ソフトウェアを使用、複製、改造および再配布
+   することができません。ただし、第 3 項の違反をすみやかに改めた場合と、作者が
+   改めて許可した場合を除きます。
+
+7. 無保証
+   本ソフトウェアは現状のまま提供します。読み取りの正確さを含め、作者は何も
+   保証しません。本ソフトウェアの使用によって、または使用できないことに
+   よって生じた損害について、作者は、法令で認められる範囲で責任を負いません。
+
+
+======== 第 2 部  MIT License ========
+
+MIT License
+
+Copyright (c) 2026 camypaper
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
