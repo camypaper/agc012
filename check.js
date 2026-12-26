@@ -1,10 +1,10 @@
 // agc012b - Copyright (c) 2026 camypaper - see LICENSE
 // The whole list of a mkv's frames, walked through in the background: is it what demux.js made from the key frames' table?
-import {demux} from './demux.js?v=e258aa497a';
-self.onmessage = async (ev) => {
+import {demux, videoOf} from './demux.js?v=8489b5a36d';
+self.onmessage = async (ev                                                                                                           ) => {
   const {file, count, fps, keys} = ev.data, t0 = performance.now(); let why = '';
   try {
-    const x = await demux(file), k = []; for (let d = 0; d < x.count; d++) if (x.key[d]) k.push(d);
+    const x = await demux(videoOf(file)), k = []; for (let d = 0; d < x.count; d++) if (x.key[d]) k.push(d);
     if (x.count !== count) why = `${x.count} frames, not ${count}`;
     else if (x.fps !== fps) why = `fps ${x.fps}, not ${fps}`;
     else if (k.length !== keys.length || k.some((d, i) => d !== keys[i] || x.presOf[d] !== d)) why = 'other key frames';

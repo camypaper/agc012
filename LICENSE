@@ -44,10 +44,8 @@ permission.)
 5. 対象外のもの
    ゲームの画像その他の第三者の著作物は、本許諾の対象外です。それぞれの
    権利者の定めに従ってください。
-   - ゲームの画面から切り出した見本（scripts/templates/、scripts/digits.npz
+   - ゲームの画面から切り出した見本（analyzer/templates/、analyzer/templates/digits.npz
      など）と、ブキなどの画像: ゲームの画面と音の権利は任天堂にあります。
-   - Silkscreen フォント（scripts/fonts/）: SIL Open Font License 1.1
-     （scripts/fonts/Silkscreen-OFL.txt）
 
 6. 違反した場合
    本許諾に違反した者は、以後、本ソフトウェアを使用、複製、改造および再配布
