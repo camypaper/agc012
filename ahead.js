@@ -18,7 +18,7 @@
 //     .stop()               it is not wanted any more
 //   ahead.drop(why)         the match it reads will not come (any more)
 //   ahead.tick()            now and then: a reading that does not end, or does not keep up, is given up, and what was read of it is shown (part)
-import { GrowingVideo } from './grow_video.js?v=8489b5a36d';
+import { GrowingVideo } from './grow_video.js?v=4b33d828f4';
 
 const LONG = 1000;                         // s: more than a match and what is around it can last (segment.py LONGEST). Its real end is told later
 const OVER = 8;                            // s without the HUD: it seems to be over. In 12 matches it was gone for 3.0 s at most while they went on

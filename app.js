@@ -125,7 +125,7 @@ const GONE = new Error('another viewer was loaded');      // the answer to what 
 function showViewer(data, file, behind = false) {      // data: what it shows (viewer.d.ts PageData). behind: it is loaded unseen, and openViewer() brings it up
   window.agcViewerData = data;                         // viewer.html takes it from here when it loads (web/viewer/viewerpage.py hosted_page)
   const off = file ? vOff() : 0;
-  Object.assign(GUEST, {url: new URL('viewer.html?v=8489b5a36d&n=' + ++pages, location.href).href, open: {file: file || null, offset: Math.abs(off) < 0.0005 ? 0 : -off}, up: false, dead: false, told: '', export: null});
+  Object.assign(GUEST, {url: new URL('viewer.html?v=4b33d828f4&n=' + ++pages, location.href).href, open: {file: file || null, offset: Math.abs(off) < 0.0005 ? 0 : -off}, up: false, dead: false, told: '', export: null});
   const f = $('viewer'); f.classList.toggle('load', behind); f.hidden = behind; f.src = GUEST.url;
   Look.inks(null);
   TRIAL.viewers++;
@@ -804,7 +804,7 @@ if (window.MediaStreamTrackProcessor && window.VideoEncoder && window.showDirect
   $('pick').insertAdjacentHTML('afterend', '<button class="btn" id="camEntry">配信を解析</button>');
   $('camEntry').onclick = async () => {
     $('camEntry').disabled = true;
-    try { await import('./camera.js?v=8489b5a36d'); } catch (e) { console.log(e); $('err').textContent = 'ページの準備ができていません。ページを再読み込みしてください。'; $('reload').hidden = false; return; }
+    try { await import('./camera.js?v=4b33d828f4'); } catch (e) { console.log(e); $('err').textContent = 'ページの準備ができていません。ページを再読み込みしてください。'; $('reload').hidden = false; return; }
     $('camEntry').remove(); if (!S) $('camAsk').click();      // S: a video was chosen meanwhile
   };
 }
@@ -813,7 +813,7 @@ if (window.MediaStreamTrackProcessor && window.VideoEncoder && window.showDirect
 // The lines are made when the link is pressed (for the viewer's: every 500 ms, tellFeedback) and only put in the address of the form: the person sees them there and sends them, or
 // not. Never in them: the file's name, a path, anything that was read from the video.
 // 0.1.0: the first one given out. A fix adds one to the last number, something new or changed to the middle one. build.sh adds the mark of the files.
-const VERSION = '0.2.0 (8489b5a36d)';
+const VERSION = '0.2.1 (4b33d828f4)';
 const FORM = 'https://docs.google.com/forms/d/e/1FAIpQLScIEF0uRMYSOmHIEkOswvrOj1VxBQrlaLvVTR5zwuVwNUmPZA/viewform?usp=pp_url&entry.203854894=';
 // the last writing of the viewer (viewer/export.js: window.agcExport), in one or two lines; none when nothing was written
 function exportLines() {

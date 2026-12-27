@@ -23,7 +23,7 @@ export async function startPython({done = () => {}, say}                        
   done('pyodide');
   await py.loadPackage(['numpy', 'opencv-python']);
   done('packages');
-  const got = await fetch(new URL('py.zip?v=8489b5a36d', import.meta.url)); if (!got.ok) throw new Error('py.zip: ' + got.status);
+  const got = await fetch(new URL('py.zip?v=4b33d828f4', import.meta.url)); if (!got.ok) throw new Error('py.zip: ' + got.status);
   py.unpackArchive(await got.arrayBuffer(), 'zip', {extractDir: '/app'});
   done('files');
   if (say) { py.setStdout({batched: s => say(s, false)}); py.setStderr({batched: s => say(s, true)}); }

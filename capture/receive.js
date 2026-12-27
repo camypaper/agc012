@@ -47,7 +47,7 @@ const Receive = {
   //     silent（毎秒の知らせが来ない間、代わりに毎秒）、fell(理由)（どちらかの担当が落ちた。両方終わらせてから呼ぶ。続けるなら、もう一度 start する）
   // 返すもの: postMessage（受け取りの担当へ）、terminate。terminate のあとは、何も呼ばない（tick も止まるので、担当がいない間は、呼ぶ側が毎秒 tick を呼ぶ）。始められなければ例外を出す
   start(track, {video, scan, sound = null, at = '', site = '/site/', on}) {
-    const s = new Worker(`${at}scan_worker.js?v=8489b5a36d&site=${encodeURIComponent(site)}`, {type: 'module'}), w = new Worker(`${at}capture_worker.js?v=8489b5a36d`, {type: 'module'});
+    const s = new Worker(`${at}scan_worker.js?v=4b33d828f4&site=${encodeURIComponent(site)}`, {type: 'module'}), w = new Worker(`${at}capture_worker.js?v=4b33d828f4`, {type: 'module'});
     let live = true, ended = false, beat = performance.now(), missed = 0;
     const terminate = () => { live = false; clearInterval(watch); s.terminate(); w.terminate(); }, broke = (who, why) => { if (live) { terminate(); on.fell(`${who}: ${why}`); } };
     // 裏のページのタイマーは遅れるので、時刻だけでなく回数も見る（スリープから起きた直後に、落ちたと誤解しない）
@@ -67,7 +67,7 @@ const Receive = {
     try {
       const {readable} = new MediaStreamTrackProcessor({track, maxBufferSize: 30});
       let heard = null;
-      if (sound) try { heard = {readable: new MediaStreamTrackProcessor({track: sound.track, maxBufferSize: 100}).readable, shift: sound.shift, code: `${site}sound.js?v=8489b5a36d`}; } catch (e) { setTimeout(() => { if (live) on.mute(String(e)); }); }
+      if (sound) try { heard = {readable: new MediaStreamTrackProcessor({track: sound.track, maxBufferSize: 100}).readable, shift: sound.shift, code: `${site}sound.js?v=4b33d828f4`}; } catch (e) { setTimeout(() => { if (live) on.mute(String(e)); }); }
       w.postMessage({readable, ...video, ...(heard && {sound: heard})}, heard ? [readable, heard.readable] : [readable]);
     } catch (e) { terminate(); throw e; }                    // 始められなかった。担当を残さない
     return {postMessage: m => w.postMessage(m), terminate};

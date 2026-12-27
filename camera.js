@@ -16,13 +16,13 @@
 // This file has what goes on now (R), and leads a match from one to the next: received -> written -> its memory given back -> read -> shown.
 // The receiver's memory belongs to its worker, and what others get of it are copies. So a match is copied out once, a few MB at a time, and everyone
 // reads the File that comes of it: the one on the disk, or, where none can be kept, one in the browser's memory that is gone after the reading.
-import { openFootage } from './footage.js?v=8489b5a36d';
-import { drawLive, liveTab } from './livetab.js?v=8489b5a36d';
+import { openFootage } from './footage.js?v=4b33d828f4';
+import { drawLive, liveTab } from './livetab.js?v=4b33d828f4';
 
 const AT = new URL('capture/', import.meta.url).href, SITE = new URL('./', import.meta.url).href;
 const script = src => new Promise((ok, no) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = () => no(new Error(src)); document.head.append(s); });
 const Folder = null;      // build.sh: null, and no savefolder.js, unless it is told otherwise
-await Promise.all(['receive.js?v=8489b5a36d', 'read.js?v=8489b5a36d'].map(f => script(AT + f)));
+await Promise.all(['receive.js?v=4b33d828f4', 'read.js?v=4b33d828f4'].map(f => script(AT + f)));
 
 const arg = (k, d) => d;      // for the tests and the measuring; build.sh: always d on the published page
 const AUTO = false;                // it begins by itself (at the end of this file); build.sh: never on the published page
@@ -420,7 +420,7 @@ setInterval(() => { if (!R.receiver) tick(); if (Ahead) Ahead.tick(); if (!R.job
 
 // ---------------------------------------------------------------- received
 /** @type {any} */ let Ahead = null;      // of this receiving: null when it is not a fast one
-const readsAhead = async () => (await import('./ahead.js?v=8489b5a36d')).readAhead({ send: m => { if (R.receiver) R.receiver.postMessage(m); }, free: () => R.phase === 'on' && !R.job && !waiting().length, base: SITE, log, ended: askSoFar, over: seemsOver, back: goesOn, part: (e, x) => { R.partly = { e, ...x }; }, dropped: () => R.stats.encDrop || 0, late: () => R.stats.encLate || 0, slow: tooSlow });
+const readsAhead = async () => (await import('./ahead.js?v=4b33d828f4')).readAhead({ send: m => { if (R.receiver) R.receiver.postMessage(m); }, free: () => R.phase === 'on' && !R.job && !waiting().length, base: SITE, log, ended: askSoFar, over: seemsOver, back: goesOn, part: (e, x) => { R.partly = { e, ...x }; }, dropped: () => R.stats.encDrop || 0, late: () => R.stats.encLate || 0, slow: tooSlow });
 Object.defineProperty(R, 'ahead', { get: () => Ahead });
 function launch(lost = false) {
   R.receiver = Receive.start(R.track, {

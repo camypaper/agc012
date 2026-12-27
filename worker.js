@@ -2,8 +2,8 @@
 // Web Worker: Pyodide + the product's Python (copied in py.zip) + WebCodecs frames.
 // The page sends {type:'start', file, opts}; this worker reads the whole recording and sends back stages, the frame
 // position, the matches and the viewer HTML. Nothing leaves the PC: the file is read with File.slice only.
-import {startPython} from './startpython.js?v=8489b5a36d';
-import {demux, videoOf, Say, WORDS, Gop, Uneven, READ, gone, readBytes} from './demux.js?v=8489b5a36d';
+import {startPython} from './startpython.js?v=4b33d828f4';
+import {demux, videoOf, Say, WORDS, Gop, Uneven, READ, gone, readBytes} from './demux.js?v=4b33d828f4';
                                                            
                                               
                                                
@@ -567,7 +567,7 @@ async function start(m       ) {
   const loading = WARM || load(); loading.catch(() => {});
   const disk = setInterval(() => post({type: 'disk', n: READ.n}), 2000);
   try {
-    if (m.port) ({file: FILE, mp4: MP4, grow: GROW} = await (await import('./grow_video.js?v=8489b5a36d')).received(m.port, a => { if (KEY_OF) index(a); })                                                   );      // its file has no size: only demux() and a Gop ask for one
+    if (m.port) ({file: FILE, mp4: MP4, grow: GROW} = await (await import('./grow_video.js?v=4b33d828f4')).received(m.port, a => { if (KEY_OF) index(a); })                                                   );      // its file has no size: only demux() and a Gop ask for one
     else MP4 = await demux(FILE, ID > 0 ? () => FRAMES : null, m.opts.lazy)       ;
   } finally { clearInterval(disk); }
   T.demux_ms = MP4.ms;
@@ -597,7 +597,7 @@ async function start(m       ) {
   post({type: 'video', vOff: MP4.vOff || 0, short: MP4.stopped ? MP4.presTs[MP4.count - 1] : null, unfinished: !!MP4.unfinished, fps: MP4.fps, count: MP4.count, width: MP4.width, height: MP4.height, codec: MP4.codec, kind: MP4.kind});
   Object.assign(T, await loading);
   T.load_ms = now() - t00;
-  if (m.opts.far !== false) await (await import('./fardecoder.js?v=8489b5a36d')).install();      // ?far=0: the decoder in this thread
+  if (m.opts.far !== false) await (await import('./fardecoder.js?v=4b33d828f4')).install();      // ?far=0: the decoder in this thread
   T.decoder = await pickDecoder(!!m.opts.hw);
   await call('prep', [GROW ? {...m.opts, grows: true, even: GROW.even} : m.opts]);
   T.start_ms = now() - t00;

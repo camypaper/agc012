@@ -121,12 +121,12 @@ async function empty(dir) {
 // A file of `size` bytes, with what bytes(a, b) gives in it (without it: empty). A worker for each: only a worker can write without a copy of it all in
 // memory, and one that dies or hangs takes nothing with it. A few MB at a time, and the next piece is asked for only when the one before is written
 async function put(dir, name, { size, bytes }) {
-  const w = new Worker(new URL('footage_worker.js?v=8489b5a36d', import.meta.url));
+  const w = new Worker(new URL('footage_worker.js?v=4b33d828f4', import.meta.url));
   const ask = (what, give = []) => {
     let late;
     return new Promise((/** @type {(v?: unknown) => void} */ ok, no) => {
       w.onmessage = ({ data }) => data.error ? no(new DOMException(data.error.message, data.error.name)) : ok();
-      w.onerror = e => no(new Error(e.message || 'footage_worker.js?v=8489b5a36d'));
+      w.onerror = e => no(new Error(e.message || 'footage_worker.js?v=4b33d828f4'));
       late = setTimeout(() => no(new Error('the disk does not answer')), LIMIT);
       w.postMessage(what, give);
     }).finally(() => clearTimeout(late));

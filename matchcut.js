@@ -9,7 +9,7 @@
 // It begins at the last key frame at or before t0 and ends with the last frame before t1. The edit list is only used for what is shorter than a frame or two (the delay
 // of B-frames; audio packets that do not begin where the video does), never to hide the stretch between the key frame and t0: a player that leaves edit lists out
 // would then show that stretch, with the sound off by all of it (up to some seconds).
-import {CLUSTER, EBML, INFO, Piece, SEGMENT, Say, TRACKS, WORDS, boxes, child, element, element2, gone, inside, mp4, path, uint, readBytes} from './demux.js?v=8489b5a36d';
+import {CLUSTER, EBML, INFO, Piece, SEGMENT, Say, TRACKS, WORDS, boxes, child, element, element2, gone, inside, mp4, path, uint, readBytes} from './demux.js?v=4b33d828f4';
                                           
 
 /**

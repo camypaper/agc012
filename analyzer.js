@@ -88,7 +88,7 @@ function recOf(file) {
 // Pyodide's files are fetched when the page opens (only fetched: they are in the browser's cache when a worker asks). The workers
 // start when the person is about to choose. Not used after a while: they are let go, and a job makes its own.
 const WARM_KEEP_MS = 5 * 60 * 1000;
-const AHEAD = ['worker.js?v=8489b5a36d', 'demux.js?v=8489b5a36d', 'fardecoder.js?v=8489b5a36d', 'grow_video.js?v=8489b5a36d', 'startpython.js?v=8489b5a36d', 'py.zip?v=8489b5a36d'];    // build.sh: worker.js and every file it leads to
+const AHEAD = ['worker.js?v=4b33d828f4', 'demux.js?v=4b33d828f4', 'fardecoder.js?v=4b33d828f4', 'grow_video.js?v=4b33d828f4', 'startpython.js?v=4b33d828f4', 'py.zip?v=4b33d828f4'];    // build.sh: worker.js and every file it leads to
 const PYV = '?v=3230a7bd51';      // build.sh: the mark ?v=.. of the Pyodide files (not of the .whl: their names carry the version)
 /** @type {Worker[]} */
 let WARMED = [];
@@ -109,7 +109,7 @@ function warmUp(tune) {
   clearTimeout(warmEnd); warmEnd = setTimeout(coolDown, WARM_KEEP_MS);
   if (WARMED.length) return;
   for (let k = 0; k < workerLimits(tune && tune.workers).spawn; k++) {
-    const w = new Worker('worker.js?v=8489b5a36d', {type: 'module'}), drop = () => { if (WARMED.includes(w)) { WARMED = WARMED.filter(x => x !== w); w.terminate(); } };
+    const w = new Worker('worker.js?v=4b33d828f4', {type: 'module'}), drop = () => { if (WARMED.includes(w)) { WARMED = WARMED.filter(x => x !== w); w.terminate(); } };
     w.onerror = drop; w.onmessage = e => { if (e.data.type === 'error' || (e.data.type === 'loadprog' && e.data.failed)) { console.log('warm: ' + (e.data.text || 'a request failed')); drop(); } };
     w.postMessage({type: 'warm'}); WARMED.push(w);
   }
@@ -140,7 +140,7 @@ function crewOf(file, opts, n, base) {
   c.seen = new Promise(ok => c.videoSeen = ok);
   for (let k = 0; k < n; k++) {
     const ready = WARMED.shift(); if (ready) { c.warm = true; c.rec.warm_s = r1(secs(warmAt)); }
-    const w = /** @type {Member} */ ({k, w: ready || new Worker(base + 'worker.js?v=8489b5a36d', {type: 'module'}), T: null, pending: new Map(), busy: false, lp: {key: '', at: now(), open: 0}, stage: 'load', pos: 0, posAt: now(), saidAt: now(), state: '', queue: [], cur: null, done: null});
+    const w = /** @type {Member} */ ({k, w: ready || new Worker(base + 'worker.js?v=4b33d828f4', {type: 'module'}), T: null, pending: new Map(), busy: false, lp: {key: '', at: now(), open: 0}, stage: 'load', pos: 0, posAt: now(), saidAt: now(), state: '', queue: [], cur: null, done: null});
     w.readyP = new Promise(ok => w.ready = ok);
     c.ws.push(w);
     // an error event with no message before the worker said anything of its work: its script (or one it imports) was not fetched
@@ -591,7 +591,7 @@ function finished(j, w, m, view, step) {
 function checkList(j) {
   const {rec} = j; if (j.over || !rec.lazy || rec.checked || j.checked) return;
   j.checked = new Promise(ok => {
-    const k = j.checker = new Worker(j.base + 'check.js?v=8489b5a36d', {type: 'module'});
+    const k = j.checker = new Worker(j.base + 'check.js?v=4b33d828f4', {type: 'module'});
     k.onmessage = e => { if (j.over) return; k.terminate(); rec.check = e.data; rec.marks.checked = secs(rec.t0); if (e.data.ok) { rec.checked = true; ok(); } else uneven(j, e.data.why); };
     k.onerror = e => { console.log('the list could not be checked: ' + e.message); ok(); };
     k.postMessage({file: j.file, count: rec.lazy.count, fps: rec.lazy.fps, keys: rec.lazy.keys});

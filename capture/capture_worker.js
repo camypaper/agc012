@@ -1,6 +1,6 @@
 // agc012b - Copyright (c) 2026 camypaper - see LICENSE
 // 共有されたタブかカメラのコマを受け取り、圧縮して pool.js に入れる。1 秒に 1 枚は、時計を読む担当（scan_worker）へ生のまま渡す。
-import {Pool} from './pool.js?v=8489b5a36d';
+import {Pool} from './pool.js?v=4b33d828f4';
 const GAP = 1.5;                         // これより長くコマが来なければ「止まった」（秒）
 let O = null, enc = null, pool = null, t0 = null, last = null, lastAt = 0, sampled = -9, busy = 0, stilled = -9, drawing = false, lastKey = null, over = false;
 const N = {frames: 0, encDrop: 0, encLate: 0, late: 0, fitted: 0, sizes: 0, format: '', fps: 0, w: 0, h: 0, reopened: 0, reopenedAt: null, encError: '', stills: 0, stillBad: 0, color: '', idle: 0}; let count = 0;      // idle: 映像に動きがない秒数（来ない間も数える）

@@ -6,7 +6,7 @@
 //   drawLive()           something of it changed
 // The sound is heard here only: the track that goes into the videos (sound.js) is read a second time by an AudioContext, and never touched.
 const LIVE_TAB = 'ゲーム画面';             // the name of that tab for who cannot see its picture: it is not written on it
-import { listen } from './listen.js?v=8489b5a36d';
+import { listen } from './listen.js?v=4b33d828f4';
 /** @type {any} */ let C = null;
 const SILENT = 10;                         // s of nothing at all on the track, not even noise: no sound comes
 const BARS = 20, FLOOR = -54;              // the meter: dB of its first bar

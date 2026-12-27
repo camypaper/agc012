@@ -14,7 +14,7 @@
 //
 // The sound that is written has no holes and just as many samples as time went by, whatever the device counts: where it runs a little fast or slow, a sample
 // is added or left out here and there; where nothing came, there is silence. A player may go by the number of samples or by the times: it is the same.
-import {soundTrack} from './matchcut.js?v=8489b5a36d';
+import {soundTrack} from './matchcut.js?v=4b33d828f4';
 
 const AHEAD = .3;                        // s of sound that are looked at before the first of it is used: one that came late alone is no hole
 const HOLE = .04, NEAR = .001;           // s off: from here on it is silence, or left out; up to here it is nothing
@@ -50,7 +50,7 @@ export class Sound {
                                                
                                                                            
                                                                                                                                                                                         
-                                              
+                                                                   
                                                                                                                                                              
                               
   constructor({shift = 0, lost}                                               ) {
@@ -59,6 +59,7 @@ export class Sound {
     this.packets = []; this.bytes = 0;
     this.enc = null; this.cfg = null; this.what = null; this.late = 0;
     this.start = NaN; this.made = 0;     // the samples that went into the encoder, from `start` (s, in the time of the video)
+    this.out = NaN;                      // up to where (the same time) what went in has come out
     this.failed = null; this.over = this.gone = false; this.last = performance.now(); this.reader = null;
     this.done = Promise.resolve();
   }
@@ -94,27 +95,35 @@ export class Sound {
     const q = this.queue[0], R = this.cfg .sampleRate, drop = () => { this.queue.shift(); this.held -= q.n / q.rate; };
     if (!(this.video.off === this.video.off)) { drop(); return; }                      // no video yet
     const to = this.clock.off + this.shift - this.video.off - this.t0;                 // from its timestamps to the time of the video
-    if (!this.enc || this.enc.state === 'closed') this.begin(this.start === this.start ? this.start + this.made / R : q.ts + to);
+    if (!this.enc || this.enc.state === 'closed') {                                     // the first one, or one anew
+      if (!(this.start === this.start)) this.begin(q.ts + to);
+      else {                             // what was still in the one before is lost: go on where the sound ends, with silence for that
+        const on = this.start + this.made / R, from = Math.min(this.out, on);
+        this.begin(from); await this.silence(on - from);
+      }
+    }
     let at = this.start + this.made / R, e = Infinity;
     for (const x of this.queue) { e = Math.min(e, x.ts + to - at); at += x.n / x.rate; }
     if (e > LONGEST || e < -5) { if (e < 0) this.shed(this.packets.length); if (this.enc) this.enc.close(); this.begin(q.ts + to); e = 0; }      // e < -5: the time of the video was set back
     if (e < -HOLE) { drop(); return; }
-    if (e > HOLE) {
-      for (let left = Math.round(e * R); left > 0; left -= R) await this.encode(Array.from({length: this.cfg .numberOfChannels}, () => new Float32Array(Math.min(left, R))), Math.min(left, R));
-      e = 0;
-    }
+    if (e > HOLE) { await this.silence(e); e = 0; }
     const n = q.n * R / q.rate, m = Math.round(n + (Math.abs(e) < NEAR ? 0 : Math.max(-PULL * n, Math.min(PULL * n, e * R)))); drop();
     await this.encode(Array.from({length: this.cfg .numberOfChannels}, (_, c) => stretched(q.pcm[Math.min(c, q.pcm.length - 1)], m)), m);
   }
   begin(start        ) {
-    this.start = start; this.made = 0;
+    this.start = this.out = start; this.made = 0;
     const {rate} = this.what , base = Math.round((start - this.late) * rate);
     this.enc = new AudioEncoder({error: e => { if (reclaimed(e)) this.enc = null; else this.failed = e; }, output: c => {
       const data = new Uint8Array(c.byteLength); c.copyTo(data); this.bytes += data.length;
-      this.packets.push({at: base + Math.round(c.timestamp * rate / 1e6), data});
+      const at = base + Math.round(c.timestamp * rate / 1e6); this.packets.push({at, data});
+      this.out = (at + Math.round((c.duration || 0) * rate / 1e6)) / rate + this.late;
       while (this.bytes > KEEP && this.packets.length) this.shed(1);
     }});
     this.enc.configure(this.cfg );
+  }
+  async silence(s        ) {
+    const R = this.cfg .sampleRate;
+    for (let left = Math.round(s * R); left > 0; left -= R) await this.encode(Array.from({length: this.cfg .numberOfChannels}, () => new Float32Array(Math.min(left, R))), Math.min(left, R));
   }
   async encode(pcm                , m        ) {
     const enc = this.enc, R = this.cfg .sampleRate; if (!enc || !m) return;
